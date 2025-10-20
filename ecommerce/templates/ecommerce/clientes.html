@@ -1,0 +1,21 @@
+{% extends 'ecommerce/base.html' %}
+
+{% block title %}Clientes - Mi Ecommerce{% endblock %}
+{% block banner_title %}Clientes{% endblock %}
+{% block banner_subtitle %}Registro y gestión de clientes{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-6">
+    <h2 class="h4 mb-3">Registro de cliente</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form }}
+      <button class="btn btn-secondary" type="submit">Registrar</button>
+    </form>
+  </div>
+  <div class="col-lg-6">
+    <p class="text-muted">Ejemplo de formulario. Sustituye por tu `ModelForm` de `Registro` para manejo real.</p>
+  </div>
+</div>
+{% endblock %}
