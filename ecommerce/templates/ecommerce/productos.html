@@ -5,17 +5,20 @@
 {% block banner_subtitle %}Catálogo y gestión de productos{% endblock %}
 
 {% block content %}
-<div class="row">
-  <div class="col-lg-6">
-    <h2 class="h4 mb-3">Agregar producto</h2>
-    <form method="post">
-      {% csrf_token %}
-      {{ form }}
-      <button class="btn btn-success" type="submit">Guardar</button>
-    </form>
-  </div>
-  <div class="col-lg-6">
-    <p class="text-muted">Ejemplo de formulario. Sustituye por tu `ModelForm` de `Productos` para persistir datos.</p>
+<div class="row justify-content-center">
+  <div class="col-lg-6 col-md-8 col-sm-10">
+    <div class="card shadow">
+      <div class="card-body">
+        <h2 class="h4 mb-3 text-center">Agregar producto</h2>
+        <form method="post">
+          {% csrf_token %}
+          {{ form }}
+          <div class="text-center mt-3">
+            <button class="btn btn-success" type="submit">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

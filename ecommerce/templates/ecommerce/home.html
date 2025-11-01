@@ -1,0 +1,92 @@
+{% extends 'ecommerce/base.html' %}
+
+{% block title %}Home - Mi Ecommerce{% endblock %}
+
+{% block banner_title %}Bienvenido a VanEcommerce{% endblock %}
+{% block banner_subtitle %}Tu tienda online de confianza con los mejores productos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4 text-primary">
+                    <i class="fas fa-shopping-cart me-2"></i>
+                    ¿Cómo usar VanEcommerce?
+                </h2>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-user-plus fa-lg"></i>
+                            </div>
+                            <h5 class="fw-bold">1. Regístrate</h5>
+                            <p class="text-muted">Crea tu cuenta gratuita para acceder a todas las funcionalidades de la plataforma.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-search fa-lg"></i>
+                            </div>
+                            <h5 class="fw-bold">2. Explora</h5>
+                            <p class="text-muted">Navega por nuestro catálogo de productos y utiliza la función de búsqueda para encontrar lo que necesitas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-shopping-bag fa-lg"></i>
+                            </div>
+                            <h5 class="fw-bold">3. Compra</h5>
+                            <p class="text-muted">Realiza tus compras de forma segura y gestiona tus pedidos desde tu perfil personal.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-star me-2"></i>
+                            Características principales
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Catálogo completo de productos</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Sistema de búsqueda avanzada</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Gestión de perfil personalizado</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Historial de compras</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="fas fa-rocket me-2"></i>
+                            Comienza ahora
+                        </h5>
+                        <p class="mb-3">¿Listo para empezar? Explora nuestras funcionalidades:</p>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'producto_list' %}" class="btn btn-primary">
+                                <i class="fas fa-list me-2"></i>Ver Catálogo
+                            </a>
+                            {% if not user.is_authenticated %}
+                            <a href="{% url 'signup' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+                            </a>
+                            {% else %}
+                            <a href="{% url 'profile' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-user me-2"></i>Mi Perfil
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

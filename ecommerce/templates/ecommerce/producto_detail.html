@@ -1,0 +1,94 @@
+{% extends 'ecommerce/base.html' %}
+{% load static %}
+
+{% block title %}{{ producto.nombre }} - Detalle{% endblock %}
+
+{% block banner_title %}{{ producto.nombre }}{% endblock %}
+{% block banner_subtitle %}Información detallada del producto{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="img-fluid rounded shadow" 
+                 alt="{{ producto.nombre }}" style="max-height: 400px; width: 100%; object-fit: cover;">
+            {% else %}
+            <div class="bg-light rounded shadow d-flex align-items-center justify-content-center" 
+                 style="height: 400px;">
+                <i class="fas fa-image fa-5x text-muted"></i>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title mb-3">{{ producto.nombre }}</h2>
+                    
+                    {% if producto.descripcion %}
+                    <div class="mb-3">
+                        <h6 class="text-muted">Descripción:</h6>
+                        <p class="card-text">{{ producto.descripcion }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <h6 class="text-muted">Precio:</h6>
+                        <h3 class="text-success">${{ producto.precio }}</h3>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-muted">Información adicional:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-calendar-plus text-primary"></i> 
+                                <strong>Creado:</strong> {{ producto.fecha_creacion|date:"d/m/Y H:i" }}
+                            </li>
+                            <li><i class="fas fa-calendar-check text-info"></i> 
+                                <strong>Actualizado:</strong> {{ producto.fecha_actualizacion|date:"d/m/Y H:i" }}
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        {% if user.is_authenticated %}
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'producto_update' producto.pk %}" 
+                               class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Editar Producto
+                            </a>
+                            <a href="{% url 'producto_delete' producto.pk %}" 
+                               class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </a>
+                        </div>
+                        {% endif %}
+                        
+                        <a href="{% url 'producto_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Volver a la Lista
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Productos relacionados o sugerencias -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h4 class="mb-3">Otros productos</h4>
+            <div class="row">
+                <!-- Aquí podrías agregar lógica para mostrar productos relacionados -->
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        <a href="{% url 'producto_list' %}" class="alert-link">
+                            Ver todos los productos disponibles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

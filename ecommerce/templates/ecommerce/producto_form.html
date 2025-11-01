@@ -1,0 +1,156 @@
+{% extends 'ecommerce/base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if object %}Editar Producto{% else %}Nuevo Producto{% endif %}
+{% endblock %}
+
+{% block banner_title %}
+    {% if object %}Editar Producto{% else %}Crear Nuevo Producto{% endif %}
+{% endblock %}
+
+{% block banner_subtitle %}
+    {% if object %}Modifica la información del producto{% else %}Agrega un nuevo producto al catálogo{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.nombre.id_for_label }}" class="form-label">
+                                        <i class="fas fa-tag"></i> Nombre del Producto *
+                                    </label>
+                                    {{ form.nombre }}
+                                    {% if form.nombre.errors %}
+                                        <div class="text-danger small">{{ form.nombre.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.precio.id_for_label }}" class="form-label">
+                                        <i class="fas fa-dollar-sign"></i> Precio *
+                                    </label>
+                                    {{ form.precio }}
+                                    {% if form.precio.errors %}
+                                        <div class="text-danger small">{{ form.precio.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.descripcion.id_for_label }}" class="form-label">
+                                <i class="fas fa-align-left"></i> Descripción
+                            </label>
+                            {{ form.descripcion }}
+                            {% if form.descripcion.errors %}
+                                <div class="text-danger small">{{ form.descripcion.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.imagen.id_for_label }}" class="form-label">
+                                <i class="fas fa-image"></i> Imagen del Producto
+                            </label>
+                            {{ form.imagen }}
+                            {% if form.imagen.errors %}
+                                <div class="text-danger small">{{ form.imagen.errors }}</div>
+                            {% endif %}
+                            <div class="form-text">
+                                Formatos soportados: JPG, PNG, GIF. Tamaño máximo: 5MB
+                            </div>
+                            
+                            {% if object and object.imagen %}
+                            <div class="mt-2">
+                                <small class="text-muted">Imagen actual:</small><br>
+                                <img src="{{ object.imagen.url }}" alt="{{ object.nombre }}" 
+                                     class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'producto_list' %}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-times"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> 
+                                {% if object %}Actualizar{% else %}Crear{% endif %} Producto
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            {% if object %}
+            <div class="card mt-3 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">
+                        <i class="fas fa-info-circle"></i> Información del Producto
+                    </h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                <strong>Creado:</strong> {{ object.fecha_creacion|date:"d/m/Y H:i" }}
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                <strong>Última actualización:</strong> {{ object.fecha_actualizacion|date:"d/m/Y H:i" }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+// Preview de imagen antes de subir
+document.getElementById('{{ form.imagen.id_for_label }}').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    const inputElement = e.target; // Guardar referencia al input
+    
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(readerEvent) {
+            // Crear o actualizar preview
+            let preview = document.getElementById('image-preview');
+            if (!preview) {
+                preview = document.createElement('img');
+                preview.id = 'image-preview';
+                preview.className = 'img-thumbnail mt-2';
+                preview.style.maxWidth = '150px';
+                preview.style.maxHeight = '150px';
+                
+                // Buscar el contenedor del campo de imagen
+                const imageContainer = inputElement.closest('.mb-3');
+                if (imageContainer) {
+                    imageContainer.appendChild(preview);
+                }
+            }
+            preview.src = readerEvent.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+{% endblock %}
